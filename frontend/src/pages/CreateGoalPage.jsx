@@ -19,6 +19,7 @@ import Donut from '../components/Donut';
 import { goalsService } from '../services/goals.service';
 import { authService } from '../services/auth.service';
 import './CreateGoalPage.css';
+import Footer from "../components/Footer";
 
 const SUGGESTED_COLORS = [
   '#06B6D4',
@@ -207,9 +208,6 @@ export default function CreateGoalPage() {
       <main className="create-goal-main">
         <section className="create-goal-form-section">
           <div className="create-goal-form-card">
-            <div className="create-goal-badge">
-              <Activity size={14} /> Новая цель
-            </div>
             <h1 className="create-goal-title">Создать цель</h1>
             <p className="create-goal-subtitle">
               Заполните параметры и посмотрите живой предпросмотр справа.
@@ -353,9 +351,6 @@ export default function CreateGoalPage() {
               </div>
 
               <div className="create-goal-submit">
-                <div className="create-goal-disclaimer">
-                  Нажимая «Сохранить», вы подтверждаете согласие с Условиями и Политикой.
-                </div>
                 <Button type="submit" variant="primary" size="lg" disabled={loading}>
                   {loading ? 'Сохранение...' : 'Сохранить'}
                 </Button>
@@ -380,35 +375,10 @@ export default function CreateGoalPage() {
               color={isValidHex(color) ? color : '#CBD5E1'}
             />
           </div>
-
-          <div className="create-goal-tips">
-            <div className="create-goal-tips-icon">
-              <Info size={20} />
-            </div>
-            <div>
-              <div className="create-goal-tips-title">Советы по цвету</div>
-              <ul className="create-goal-tips-list">
-                <li>
-                  Яркие оттенки (#06B6D4, #3B82F6, #8B5CF6, #10B981, #F59E0B, #EC4899) хорошо сочетаются с интерфейсом.
-                </li>
-                <li>
-                  Для лучшей читаемости избегайте слишком тёмных цветов на тёмном фоне.
-                </li>
-              </ul>
-            </div>
-          </div>
         </section>
       </main>
 
-      <footer className="create-goal-footer">
-        <div className="create-goal-footer-container">
-          <p>© {new Date().getFullYear()} focusloop</p>
-          <div className="create-goal-footer-links">
-            <a href="#terms">Terms</a>
-            <a href="#privacy">Privacy</a>
-          </div>
-        </div>
-      </footer>
+      <Footer/>
     </div>
   );
 }

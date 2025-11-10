@@ -8,7 +8,7 @@ export default function Drawer({ isOpen, onClose, children }) {
     <AnimatePresence>
       {isOpen && (
         <div className="drawer-overlay">
-          {/* Backdrop */}
+          {/* Фон */}
           <motion.div
             className="drawer-backdrop"
             initial={{ opacity: 0 }}
@@ -16,8 +16,8 @@ export default function Drawer({ isOpen, onClose, children }) {
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
-          
-          {/* Panel */}
+
+          {/* Сама панель */}
           <motion.aside
             className="drawer-panel"
             initial={{ x: '100%' }}

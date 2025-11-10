@@ -13,16 +13,15 @@ export default function App() {
   const { isInTelegram, initData } = useTelegramWebApp();
 
   useEffect(() => {
-    // Auto-authenticate if opened in Telegram and not already authenticated
+    // Если открыто через телеграм, то авторизация не нужна
     const handleTelegramAuth = async () => {
       if (isInTelegram && initData && !authService.isAuthenticated()) {
         try {
           await authService.telegramMiniAppLogin(initData);
-          // Redirect to goals page after successful auto-auth
           navigate('/goals');
         } catch (error) {
-          console.error('Telegram Mini App auth failed:', error);
-          // Redirect to auth page if auto-auth fails
+        // Если ошибка, то директим на авторизацию
+          console.error(error);
           navigate('/auth');
         }
       }

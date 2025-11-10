@@ -13,63 +13,37 @@ import {
 import Donut from './Donut';
 import Button from './Button';
 import './GoalCard.css';
+import { getGradient } from '../utils/colors.js';
 
-function pct(current, target) {
+function percentCurrentTarget(current, target) {
   if (!target || target <= 0) return 0;
-  return Math.max(0, Math.min(100, Math.round((current / target) * 100)));
+  return Math.round((current / target) * 100);
 }
 
-function daysLeft(dateISO) {
-  if (!dateISO) return undefined;
+function daysLeft(dateEnd) {
+  if (!dateEnd) return undefined;
   const now = new Date();
-  const end = new Date(`${dateISO}T23:59:59`);
+  const end = new Date(`${dateEnd}T23:59:59`);
   return Math.ceil((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 }
 
-function hexToRgb(hex) {
-  const m = hex.replace('#', '');
-  const bigint = parseInt(m, 16);
-  return { r: (bigint >> 16) & 255, g: (bigint >> 8) & 255, b: bigint & 255 };
-}
-
-function lighten(hex, amt = 0) {
-  const { r, g, b } = hexToRgb(hex);
-  const nr = Math.min(255, Math.round(r + (255 - r) * amt));
-  const ng = Math.min(255, Math.round(g + (255 - g) * amt));
-  const nb = Math.min(255, Math.round(b + (255 - b) * amt));
-  return `#${[nr, ng, nb].map((v) => v.toString(16).padStart(2, '0')).join('')}`.toUpperCase();
-}
-
-function darken(hex, amt = 0) {
-  const { r, g, b } = hexToRgb(hex);
-  const nr = Math.max(0, Math.round(r * (1 - amt)));
-  const ng = Math.max(0, Math.round(g * (1 - amt)));
-  const nb = Math.max(0, Math.round(b * (1 - amt)));
-  return `#${[nr, ng, nb].map((v) => v.toString(16).padStart(2, '0')).join('')}`.toUpperCase();
-}
-
-function getGradient(hex) {
-  const from = darken(hex, 0.1);
-  const to = lighten(hex, 0.35);
-  return `linear-gradient(135deg, ${from} 0%, ${to} 100%)`;
-}
 
 export default function GoalCard({ goal, onUpdate, onOpenHistory, onDelete }) {
   const [edit, setEdit] = useState(false);
   const [delta, setDelta] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const value = pct(goal.current, goal.target);
+  const value = percentCurrentTarget(goal.current, goal.target);
   const dleft = daysLeft(goal.deadline);
   const gradient = getGradient(goal.color);
 
   const handleUpdateProgress = async () => {
-    const d = Number(delta);
-    if (Number.isNaN(d) || d === 0) return;
+    const data = Number(delta);
+    if (Number.isNaN(data) || data === 0) return;
 
     setLoading(true);
     try {
-      await onUpdate(goal.id, { delta: d });
+      await onUpdate(goal.id, { delta: data });
       setDelta('');
       setEdit(false);
     } catch (err) {
@@ -110,13 +84,9 @@ export default function GoalCard({ goal, onUpdate, onOpenHistory, onDelete }) {
     <span className="goal-badge goal-badge-danger">
       <AlertTriangle size={16} /> Просрочено
     </span>
-  ) : typeof dleft === 'number' && dleft <= 7 ? (
-    <span className="goal-badge goal-badge-warning">Осталось: {dleft} дн.</span>
   ) : (
-    <span className="goal-badge goal-badge-neutral">
-      {typeof dleft === 'number' ? `Осталось: ${dleft} дн.` : 'Без дедлайна'}
-    </span>
-  );
+    <span className="goal-badge goal-badge-warning">Осталось: {dleft} дн.</span>
+  ) ;
 
   return (
     <div className="goal-card">

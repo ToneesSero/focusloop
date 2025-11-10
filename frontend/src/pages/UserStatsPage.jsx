@@ -18,6 +18,7 @@ import Donut from '../components/Donut';
 import { statsService } from '../services/stats.service';
 import { authService } from '../services/auth.service';
 import './UserStatsPage.css';
+import Footer from "../components/Footer.jsx";
 
 function ActivitySparkline({ series }) {
   const len = series.length || 1;
@@ -284,12 +285,7 @@ export default function UserStatsPage() {
         </section>
       </main>
 
-      <footer className="user-stats-footer">
-        <div className="user-stats-footer-container">
-          <p>© {new Date().getFullYear()} focusloop</p>
-          <div>UI: технологический минимализм • Primary: Cyan</div>
-        </div>
-      </footer>
+      <Footer/>
     </div>
   );
 }

@@ -2,14 +2,14 @@ import './Donut.css';
 
 export default function Donut({ value, color = '#06B6D4', size = 120 }) {
   const stroke = 12;
-  const radius = (size / 2) - stroke;
+  const radius = (size / 2)-stroke;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = ((100 - value) / 100) * circumference;
 
   return (
     <div className="donut" style={{ width: size, height: size }}>
       <svg width={size} height={size}>
-        {/* Background circle */}
+        {/* задний фон circle */}
         <circle
           cx={size / 2}
           cy={size / 2}

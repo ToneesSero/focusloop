@@ -1,35 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar } from 'lucide-react';
+import { getGradient } from '../utils/colors.js'
 import './GoalHistoryDrawer.css';
-
-function hexToRgb(hex) {
-  const m = hex.replace('#', '');
-  const bigint = parseInt(m, 16);
-  return { r: (bigint >> 16) & 255, g: (bigint >> 8) & 255, b: bigint & 255 };
-}
-
-function lighten(hex, amt = 0) {
-  const { r, g, b } = hexToRgb(hex);
-  const nr = Math.min(255, Math.round(r + (255 - r) * amt));
-  const ng = Math.min(255, Math.round(g + (255 - g) * amt));
-  const nb = Math.min(255, Math.round(b + (255 - b) * amt));
-  return `#${[nr, ng, nb].map((v) => v.toString(16).padStart(2, '0')).join('')}`.toUpperCase();
-}
-
-function darken(hex, amt = 0) {
-  const { r, g, b } = hexToRgb(hex);
-  const nr = Math.max(0, Math.round(r * (1 - amt)));
-  const ng = Math.max(0, Math.round(g * (1 - amt)));
-  const nb = Math.max(0, Math.round(b * (1 - amt)));
-  return `#${[nr, ng, nb].map((v) => v.toString(16).padStart(2, '0')).join('')}`.toUpperCase();
-}
-
-function getGradient(hex) {
-  const from = darken(hex, 0.1);
-  const to = lighten(hex, 0.35);
-  return `linear-gradient(135deg, ${from} 0%, ${to} 100%)`;
-}
 
 function fmt(n) {
   const s = String(n);
@@ -45,13 +18,6 @@ export default function GoalHistoryDrawer({ goal, history, isOpen, onClose }) {
     return history.rows[history.rows.length - 1].date;
   }, [history]);
 
-  useEffect(() => {
-    const onEsc = (e) => e.key === 'Escape' && onClose();
-    if (isOpen) {
-      window.addEventListener('keydown', onEsc);
-    }
-    return () => window.removeEventListener('keydown', onEsc);
-  }, [isOpen, onClose]);
 
   if (!goal) return null;
 

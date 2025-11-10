@@ -16,6 +16,7 @@ import GoalHistoryDrawer from '../components/GoalHistoryDrawer';
 import { goalsService } from '../services/goals.service';
 import { authService } from '../services/auth.service';
 import './AllGoalsPage.css';
+import Footer from "../components/Footer.jsx";
 
 const SUGGESTED_COLORS = [
   '#06B6D4',
@@ -373,12 +374,7 @@ export default function AllGoalsPage() {
         )}
       </main>
 
-      <footer className="all-goals-footer">
-        <div className="all-goals-footer-container">
-          <p>© {new Date().getFullYear()} focusloop</p>
-          <div>UI: технологический минимализм • Primary: Cyan</div>
-        </div>
-      </footer>
+      <Footer/>
 
       <GoalHistoryDrawer
         goal={selectedGoal}

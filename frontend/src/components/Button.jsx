@@ -1,4 +1,3 @@
-import './Button.css';
 
 export default function Button({ 
   children, 
@@ -16,9 +15,9 @@ export default function Button({
     'btn',
     `btn-${variant}`,
     `btn-${size}`,
-    disabled && 'btn-disabled',
+    disabled ? 'btn-disabled':'',
     className
-  ].filter(Boolean).join(' ');
+  ].join(' ');
 
   return (
     <button 

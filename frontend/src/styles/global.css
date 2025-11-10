@@ -1,4 +1,4 @@
-/* Reset and base styles */
+
 *,
 *::before,
 *::after {
@@ -20,7 +20,7 @@ body {
   background-color: #ffffff;
 }
 
-/* Typography */
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.2;
@@ -55,7 +55,6 @@ input, textarea, select {
   font-size: inherit;
 }
 
-/* Utility classes */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -71,7 +70,6 @@ input, textarea, select {
   .container { padding: 0 2rem; }
 }
 
-/* Screen reader only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -84,7 +82,6 @@ input, textarea, select {
   border-width: 0;
 }
 
-/* Focus visible */
 *:focus-visible {
   outline: 2px solid var(--color-cyan-500);
   outline-offset: 2px;
